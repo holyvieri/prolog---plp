@@ -2,8 +2,9 @@
 % BASE DE CONHECIMENTO: FAMÍLIA STARK (GAME OF THRONES)
 % =================================================================
 
-% Fato Base: O Rickard é o patriarca e a raiz da Casa Stark.
+% --- FATOS DA CASA STARK (Fato e Regra juntos para não dar Warning) ---
 stark_de_sangue(rickard).
+stark_de_sangue(X) :- pai(Pai, X), stark_de_sangue(Pai).
 
 % --- FATOS DE GÊNERO ---
 masculino(rhaegar).    % pai biológico do Jon Snow (Aegon Targaryen)
@@ -24,27 +25,24 @@ feminino(arya).
 feminino(ygritte).      %  mulé do Jon
 
 % --- FATOS DE PARENTESCO DIRETO ---
-% Filhos de Rickard Stark (Geração dos Pais)
+% Todos os "pai" juntos, incluindo o Rhaegar
 pai(rickard, eddard).
 pai(rickard, benjen).
 pai(rickard, lyanna).
-
-% Filhos de Eddard (Ned) Stark e Catelyn Stark
 pai(eddard, robb).
 pai(eddard, sansa).
 pai(eddard, arya).
 pai(eddard, bran).
 pai(eddard, rickon).
+pai(rhaegar, jon).     % Rhaegar Targaryen é o pai biológico do Jon Snow (Aegon Targaryen)
 
+% Todos os "mae" juntos
 mae(catelyn, robb).
 mae(catelyn, sansa).
 mae(catelyn, arya).
 mae(catelyn, bran).
 mae(catelyn, rickon).
-
-% O Segredo de Jon Snow (Filho de Lyanna Stark, o que o torna primo dos filhos do Ned)
 mae(lyanna, jon).
-pai(rhaegar, jon).     % (Aegon Targaryen)
 
 % --- FATOS DE RELACIONAMENTO E AMIZADE (Relações Base) ---
 casal(eddard, catelyn).
@@ -86,20 +84,14 @@ prima(X, Y) :- progenitor(P1, X), progenitor(P2, Y), irmao(P1, P2), feminino(X).
 namora(X, Y) :- casal(X, Y); casal(Y, X).
 
 % X é amigo de Y se a amizade foi declarada entre eles em qualquer ordem
-amizade(X, Y) :- amigo(X, Y).
-amizade(X, Y) :- amigo(Y, X).
+amizade(X, Y) :- amigo(X, Y); amigo(Y, X).
 
 % =================================================================
 % REGRA: PERTENCE À CASA STARK 
 % =================================================================
-
-% Regra Recursiva: Alguém é Stark de sangue se o seu pai for um Stark de sangue
-stark_de_sangue(X) :- pai(Pai, X), stark_de_sangue(Pai).
-
-%Regras Inclusivas:
 % Condição A: É Stark de sangue (nasceu na casa).
 casa_stark(X) :- stark_de_sangue(X).
 
 % Condição B: Pertence à casa se for casado(a) com um Stark de sangue.
-casa_stark(X) :- casal_base(Y, X), stark_de_sangue(Y).
-casa_stark(X) :- casal_base(X, Y), stark_de_sangue(Y).
+casa_stark(X) :- casal(Y, X), stark_de_sangue(Y). 
+casa_stark(X) :- casal(X, Y), stark_de_sangue(Y). 
