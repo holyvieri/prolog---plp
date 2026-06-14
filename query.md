@@ -1,22 +1,22 @@
-?- casa_stark(Who).
+casa_stark(Who).
 
-?- casa_stark(catelyn).
+casa_stark(catelyn).
 
-?- casa_stark(jon).
+casa_stark(jon).
 
-?- primo(Who, robb).
+primo(Who, robb).
 
-?- tio(Who, jon).
+tio(Who, jon).
 
-?- tia(Who, sansa).
+tia(Who, sansa).
 
-?- namora(jon, Who).
-?- namora(ygritte, jon).
+namora(jon, Who).
+namora(ygritte, jon).
 
-?- amizade(X, Y).
+amizade(X, Y).
 
-?- irmao(Who, arya).
+irmao(Who, arya).
 
-?- avo(Quem, bran).
+avo(Who, bran).
 
 
